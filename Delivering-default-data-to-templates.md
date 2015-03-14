@@ -33,3 +33,6 @@ tmpl[templateView].ExecuteTemplate(res,"base", struct {
 			Layout: "base.html",	// Default for each template
 		})
 ```
+
+### Notice:
+You can add more complex data such as other structs, etc.
