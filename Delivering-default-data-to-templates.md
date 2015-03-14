@@ -12,8 +12,7 @@ err = t.Execute(res,struct {
 		})
 ```
 
-So if you want to add default data, which will be available from any template, just add it to struct
-
+So if you want to add default data, which will be available from any template, just add it to struct:
 ```go
 err = t.Execute(res,struct {
 		  Data interface{}
@@ -21,5 +20,16 @@ err = t.Execute(res,struct {
 		}{
 		  Data: data,
                   BaseCss: "style.css",
+		})
+```
+
+The same for Render method:
+```go
+tmpl[templateView].ExecuteTemplate(res,"base", struct {
+		Data interface{}
+		Layout string
+		}{
+			Data: data,
+			Layout: "base.html",	// Default for each template
 		})
 ```
