@@ -1,0 +1,1 @@
+There is an opportunity to set default data for all templates if it's neccessary
