@@ -39,3 +39,14 @@ appointments.html:
 {{end}}
 ```
 As you can notice there is an ability to give a data, whcih might be used in the included template
+
+If you don't want to add included files, just use nil in the third parameter
+
+```go
+ctrl.RenderView(res, "post", nil, struct {User  string
+		Dates [2]int
+	}{
+		User:  "John",
+		Dates: [2]int{2, 3},
+	})
+```
