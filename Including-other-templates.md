@@ -18,3 +18,25 @@ if err := ctrl.Render(res, "other", []string{"include","modules/admin:appointmen
 
 As you can see, in the third parametes there were used slice of strings (include,modules/admin:appointments).
 According to these names BaseController tries to find files in the appropriates directories (e.x. application/views/include.html, and application/modules/views/appointments.html)
+
+To make it working correctly we have to include names of defined template into our main template, according to our example in other.html:
+```twig
+   ...
+   {{ template "ajax" }}
+   {{ template "appointments" .Data }}
+   ...
+```
+And finally, each included template has to be defined by using "define" function
+include.html:
+```twig
+{{define "ajax"}}
+	<h4>I am included template2</h4>	
+{{end}}
+```
+appointments.html:
+```twig
+{{define "appointments"}}
+	<h4>There are .Appointments appointments</h4>	
+{{end}}
+```
+
