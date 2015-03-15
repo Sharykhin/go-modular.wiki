@@ -1,4 +1,3 @@
-## Including other templates
 
 Methods of BaseController Render and RenderView have third parameter ([]stirng), which is responsible for additional templates
 
