@@ -36,7 +36,7 @@ include.html:
 appointments.html:
 ```twig
 {{define "appointments"}}
-	<h4>There are .Appointments appointments</h4>	
+	<h4>There are {{.Appointments}} appointments</h4>	
 {{end}}
 ```
-
+As you can notice there is an ability to give a data, whcih might be used in the included template
