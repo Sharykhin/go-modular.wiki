@@ -5,3 +5,4 @@
 * [Including other templates](Including other templates)
 
 ## Database
+* [Initialize new model](Initialize new model)
