@@ -14,7 +14,7 @@ err = t.Execute(res,struct {
           App  global.GlolbalData	
 		}{
 		  Data: data,
-                  App: global.App,
+          App: global.App,
 		})
 ```
 
