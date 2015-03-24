@@ -2,37 +2,47 @@ There is an opportunity to set default data for all templates if it's neccessary
 
 There are two methods which are responsible for shownig templates in the BaseController: Render and RenderView.
 
-In the RenderView method, last parameter of Execute will be data:
+Both of them create an ability to use global data in the templates.
 
 ```go
+import global "go-modular/application/config/global"
+
+                ...
+ 
 err = t.Execute(res,struct {
 		  Data interface{}
+                  App  global.GlolbalData	
 		}{
 		  Data: data,
+                  App: global.App,
 		})
 ```
 
-So if you want to add default data, which will be available from any template, just add it to struct:
+So App contains data from global package App struct. Open this package:
+
+
 ```go
-err = t.Execute(res,struct {
-		  Data interface{}
-                  BaseCss string
-		}{
-		  Data: data,
-                  BaseCss: "style.css",
-		})
+package global
+
+
+type GlolbalData struct {
+	Properties map[string]interface{}
+}
+
+var App GlolbalData
+
+func init() {	
+	App.Properties = map[string]interface{}{
+		 "ApplicationName": "GO-MODULAR",
+		}
+}
 ```
 
-The same for Render method:
-```go
-tmpl[templateView].ExecuteTemplate(res,"base", struct {
-		Data interface{}
-		Layout string
-		}{
-			Data: data,
-			Layout: "base.html",	// Default for each template
-		})
+As you can see, here we initialize instance of GlobalData stuct and we have Properties with data, which will be available in any templates
+
+In the template you can get data from App:
+```twig
+<h2>App name: <i>{{.App.Properties.ApplicationName}}</i></h2>
 ```
 
-### Notice:
-You can add more complex data such as other structs, etc.
+So ```go {{.App.Properties.PropertyName}}``` give us the value of current key(PropertyName)
