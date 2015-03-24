@@ -11,7 +11,7 @@ import global "go-modular/application/config/global"
  
 err = t.Execute(res,struct {
 		  Data interface{}
-                  App  global.GlolbalData	
+             App  global.GlolbalData	
 		}{
 		  Data: data,
                   App: global.App,
