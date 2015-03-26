@@ -22,16 +22,16 @@ To read data is pretty simple. Work with map[string]interface{}
 
 ```go
 session, _ := store.Get(req, "session")
-	fmt.Println(session.Values["foo"])
-	fmt.Println(session.Values[42])
+fmt.Println(session.Values["foo"])
+fmt.Println(session.Values[42])
 ```
 ### Save data
 
 The saving data is similar to read, but with one an important step:
 ```go
 session, _ := store.Get(req, "session")
-	session.Values["foo"] = "bar"
-    session.Values[42] = 43
-    session.Save(req, res)
+session.Values["foo"] = "bar"
+   session.Values[42] = 43
+   session.Save(req, res)
 ```
 The most important part of it, that Save method is expecting two parameters, request and response
