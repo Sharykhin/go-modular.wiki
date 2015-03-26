@@ -1,0 +1,30 @@
+There is session storage which was defined in the IndexController (Default Controller)
+
+```go
+var store = sessions.NewCookieStore([]byte("session-storage"))
+```
+
+To use session, you have to get instance of it
+```go
+session, _ := store.Get(req, "session")
+```
+
+### Read data
+
+To read data is pretty simple. Work with map[string]interface{}
+
+```go
+session, _ := store.Get(req, "session")
+	fmt.Println(session.Values["foo"])
+	fmt.Println(session.Values[42])
+```
+### Save data
+
+The saving data is similar to read, but with one an important step:
+```go
+session, _ := store.Get(req, "session")
+	session.Values["foo"] = "bar"
+    session.Values[42] = 43
+    session.Save(req, res)
+```
+The most important part of it, that Save method is expecting two parameters, request and response
