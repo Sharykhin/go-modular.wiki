@@ -31,7 +31,7 @@ The saving data is similar to read, but with one an important step:
 ```go
 session, _ := store.Get(req, "session")
 session.Values["foo"] = "bar"
-   session.Values[42] = 43
-   session.Save(req, res)
+session.Values[42] = 43
+session.Save(req, res)
 ```
 The most important part of it, that Save method is expecting two parameters, request and response
