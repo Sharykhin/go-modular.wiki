@@ -1,3 +1,9 @@
+### Installation
+To use session, first of all you should install appropriate package
+```bash
+go get github.com/gorilla/sessions
+```bash
+
 There is session storage which was defined in the IndexController (Default Controller)
 
 ```go
