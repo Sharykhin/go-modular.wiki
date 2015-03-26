@@ -4,7 +4,7 @@ To use session, first of all you should install appropriate package
 go get github.com/gorilla/sessions
 ```
 
-
+### Initialize
 There is session storage which was defined in the IndexController (Default Controller)
 
 ```go
