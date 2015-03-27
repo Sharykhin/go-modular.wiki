@@ -18,7 +18,7 @@ session, _ := store.Get(req, "session")
 
 ### Read data
 
-To read data is pretty simple. Work with map[string]interface{}
+To read data is pretty simple. Work with map[interface{}]interface{}
 
 ```go
 session, _ := store.Get(req, "session")
