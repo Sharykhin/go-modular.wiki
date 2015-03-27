@@ -35,3 +35,6 @@ session.Values[42] = 43
 session.Save(req, res)
 ```
 The most important part of it, that Save method is expecting two parameters, request and response
+
+### READ MORE
+http://stackoverflow.com/questions/27209313/golang-gorilla-sessions-how-can-i-deserialize-gob-data
