@@ -2,6 +2,7 @@
 To use session, first of all you should install appropriate package
 ```sh
 go get github.com/gorilla/sessions
+go get github.com/gorilla/context
 ```
 
 ### Initialize
