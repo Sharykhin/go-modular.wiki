@@ -81,3 +81,5 @@ if err != nil {
 
 	return data
 ```
+
+To know more about working with sql read [tutorial](http://go-database-sql.org/index.html)
