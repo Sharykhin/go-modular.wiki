@@ -46,7 +46,8 @@ session.Save(req, res)
 
 The second parameter is type of flash message. By the way don't forget to save, such as all sessions data  are persisted in cookies, you have to save you changes
 
-BaseController provides special method GetFlashMessages, which returns flash messages. If key is nul, method will return flashes by using default key("_flash")
+BaseController provides special method GetFlashMessages, which returns flash messages. If key is nul, method will return flashes by using default key("_flash").
+Method GetFlashMessages return slice of interface ```go []interface{}```
 ```go
 flashErrorMessages := ctrl.GetFlashMessages(res,req,"error")
 defaultFlash := ctrl.GetFlashMessages(res,req,nil)
