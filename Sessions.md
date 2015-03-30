@@ -49,6 +49,7 @@ The second parameter is type of flash message. By the way don't forget to save, 
 BaseController provides special method GetFlashMessages, which returns flash messages. If key is nul, method will return flashes by using default key("_flash")
 ```go
 flashErrorMessages := ctrl.GetFlashMessages(res,req,"error")
+defaultFlash := ctrl.GetFlashMessages(res,req,nil)
 
 if err := ctrl.RenderView(res,req, "index", []string{"include", "modules/admin:check"}, struct {
 		TestData string		
@@ -61,8 +62,10 @@ if err := ctrl.RenderView(res,req, "index", []string{"include", "modules/admin:c
 	}
 ```
 
+And use it in the template
+
 ```twig
 {{ range $flash := .Data.FlashMessage}}
-			<p style="color:#FF0000">{{$flash}}</p>
-		{{end}}
+	<p style="color:#FF0000">{{$flash}}</p>
+{{end}}
 ```
