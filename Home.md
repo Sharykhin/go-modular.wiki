@@ -8,6 +8,7 @@
 * [Initialize new model](Initialize new model)
 * [Working with model](Working with model)
 * [Get data from model](Get data from model)
+* [Working with sql](Working with sql)
 
 ## Sessions
 * [Sessions](Sessions)
