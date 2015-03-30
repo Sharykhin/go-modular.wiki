@@ -10,7 +10,7 @@
 * [Get data from model](Get data from model)
 
 ## Sessions
-* [Sessions]
+* [Sessions](Sessions)
 
 ## Packages in use
 * [List](External packages)
