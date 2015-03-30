@@ -5,16 +5,17 @@ go get github.com/gorilla/sessions
 go get github.com/gorilla/context
 ```
 
-### Initialize
-There is session storage which was defined in the IndexController (Default Controller)
 
+### Initialize
+There is session component in the core. By default this component is imported in BaseController
 ```go
-var store = sessions.NewCookieStore([]byte("session-storage"))
+import sessionComponent "go-modular/core/components/session"
 ```
 
-To use session, you have to get instance of it
+To use session first of all you have to import session component. Then you have to initialize an instance of component in your action
+
 ```go
-session, _ := store.Get(req, "session")
+session, _ := sessionComponent.Store.Get(req, "session")
 ```
 
 ### Read data
@@ -22,7 +23,6 @@ session, _ := store.Get(req, "session")
 To read data is pretty simple. Work with map[interface{}]interface{}
 
 ```go
-session, _ := store.Get(req, "session")
 fmt.Println(session.Values["foo"])
 fmt.Println(session.Values[42])
 ```
@@ -30,12 +30,39 @@ fmt.Println(session.Values[42])
 
 The saving data is similar to read, but with one an important step:
 ```go
-session, _ := store.Get(req, "session")
 session.Values["foo"] = "bar"
 session.Values[42] = 43
 session.Save(req, res)
 ```
-The most important part of it, that Save method is expecting two parameters, request and response
 
-### READ MORE
-http://stackoverflow.com/questions/27209313/golang-gorilla-sessions-how-can-i-deserialize-gob-data
+### Flash messages
+
+To add flash method you should use AddFlash method of session
+```go
+session.AddFlash("Hello, flash messages world Error key!","error")
+session.AddFlash("Hello, flash messages world Default key!")
+session.Save(req, res)
+```
+
+The second parameter is type of flash message. By the way don't forget to save, such as all sessions data  are persisted in cookies, you have to save you changes
+
+BaseController provides special method GetFlashMessages, which returns flash messages. If key is nul, method will return flashes by using default key("_flash")
+```go
+flashErrorMessages := ctrl.GetFlashMessages(res,req,"error")
+
+if err := ctrl.RenderView(res,req, "index", []string{"include", "modules/admin:check"}, struct {
+		TestData string		
+		FlashMessage []interface{}
+	}{
+		TestData: "Test string",		
+		FlashMessage: flashErrorMessages,
+	}); err != nil {
+		return err
+	}
+```
+
+```twig
+{{ range $flash := .Data.FlashMessage}}
+			<p style="color:#FF0000">{{$flash}}</p>
+		{{end}}
+```
