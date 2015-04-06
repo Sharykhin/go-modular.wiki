@@ -49,3 +49,5 @@ func (ctrl *IndexController) CreateAction(res http.ResponseWriter, req *http.Req
 
 }
 ```
+
+As you can see we have defined two Actions: Index and Create. So you can put any logic into actions, it doesn't matter.
