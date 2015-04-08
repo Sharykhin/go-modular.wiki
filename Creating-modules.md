@@ -38,3 +38,4 @@ func (ctrl *DefaultController) UserProfileAction(res http.ResponseWriter, req *h
 
 As you can see on example, we specified package, which is name of our module.
 We also use views from modules.
+By the same way, you can initialize a models which are resposible for data of modules.
